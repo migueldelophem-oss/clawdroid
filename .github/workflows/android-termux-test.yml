@@ -1,0 +1,51 @@
+name: Android Termux Test Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  termux-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug-signed Termux test APK
+        run: ./gradlew assembleTermuxDebug
+
+      - name: Verify APK metadata
+        shell: bash
+        run: |
+          APK="app/build/outputs/apk/termux/debug/app-termux-debug.apk"
+          test -f "$APK"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -n "$AAPT"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          echo "$BADGING" | grep "^package:"
+          echo "$BADGING" | grep -q "versionCode='5'"
+          echo "$BADGING" | grep -q "versionName='0.4.1'"
+          echo "$BADGING" | grep -q "name='io.clawdroid.test'"
+          echo "Verified: io.clawdroid.test version 0.4.1 (code 5)"
+
+      - name: Upload verified APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: clawdroid-termux-test-apk-0.4.1
+          path: android/app/build/outputs/apk/termux/debug/app-termux-debug.apk
+          if-no-files-found: error
+          retention-days: 7
