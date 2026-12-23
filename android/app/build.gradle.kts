@@ -43,7 +43,9 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("release")
+            applicationIdSuffix = ".test"
+            // Use Android's built-in debug key for isolated test builds.
+            // Production release signing remains unchanged.
         }
         release {
             isMinifyEnabled = true
