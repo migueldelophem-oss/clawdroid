@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	anyllm "github.com/mozilla-ai/any-llm-go"
-	"github.com/mozilla-ai/any-llm-go/providers/anthropic"
 	anyllmtypes "github.com/mozilla-ai/any-llm-go/providers"
+	"github.com/mozilla-ai/any-llm-go/providers/anthropic"
 	"github.com/mozilla-ai/any-llm-go/providers/gemini"
 	"github.com/mozilla-ai/any-llm-go/providers/openai"
 )
@@ -171,9 +171,9 @@ func convertMessagesToAnyLLM(messages []Message) []anyllm.Message {
 					args = string(argsJSON)
 				}
 				m.ToolCalls = append(m.ToolCalls, anyllm.ToolCall{
-					ID:   tc.ID,
+					ID:    tc.ID,
 					Extra: toAnyLLMExtra(tc.Extra),
-					Type: "function",
+					Type:  "function",
 					Function: anyllm.FunctionCall{
 						Name:      name,
 						Arguments: args,
