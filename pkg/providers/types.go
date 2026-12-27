@@ -4,6 +4,9 @@ import "context"
 
 type ToolCall struct {
 	ID        string                 `json:"id"`
+	// Extra preserves provider-specific tool-call metadata across conversation turns.
+	// Gemini uses this to round-trip thought signatures required by its API.
+	Extra     map[string]map[string]interface{} `json:"extra,omitempty"`
 	Type      string                 `json:"type,omitempty"`
 	Function  *FunctionCall          `json:"function,omitempty"`
 	Name      string                 `json:"name,omitempty"`
