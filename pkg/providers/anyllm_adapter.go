@@ -244,7 +244,6 @@ func convertAnyLLMResult(result *anyllm.ChatCompletion) *LLMResponse {
 	return resp
 }
 
-
 // toAnyLLMExtra converts provider metadata into any-llm-go's provider data type.
 func toAnyLLMExtra(extra map[string]map[string]interface{}) map[string]anyllmtypes.ProviderData {
 	if len(extra) == 0 {
