@@ -17,6 +17,9 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: Resolve and verify dependencies
+        run: go mod tidy
+
       - name: Build
         run: make build-all
 

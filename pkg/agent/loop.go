@@ -919,6 +919,7 @@ func (al *AgentLoop) runLLMIteration(ctx context.Context, messages []providers.M
 					Name:      tc.Name,
 					Arguments: string(argumentsJSON),
 				},
+				Extra: tc.Extra,
 			})
 		}
 		messages = append(messages, assistantMsg)

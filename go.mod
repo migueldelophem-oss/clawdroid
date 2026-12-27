@@ -10,7 +10,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.3
 	github.com/modelcontextprotocol/go-sdk v1.3.1
-	github.com/mozilla-ai/any-llm-go v0.8.0
+	github.com/mozilla-ai/any-llm-go v0.9.0
 	github.com/mymmrac/telego v1.6.0
 	github.com/slack-go/slack v0.17.3
 	github.com/stretchr/testify v1.11.1

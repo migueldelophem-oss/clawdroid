@@ -43,7 +43,9 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("release")
+            // Debug builds use Android's standard debug key and install alongside release.
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".debug"
         }
         release {
             isMinifyEnabled = true
