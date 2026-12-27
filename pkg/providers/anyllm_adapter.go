@@ -8,6 +8,7 @@ import (
 
 	anyllm "github.com/mozilla-ai/any-llm-go"
 	"github.com/mozilla-ai/any-llm-go/providers/anthropic"
+	anyllmtypes "github.com/mozilla-ai/any-llm-go/providers"
 	"github.com/mozilla-ai/any-llm-go/providers/gemini"
 	"github.com/mozilla-ai/any-llm-go/providers/openai"
 )
@@ -171,6 +172,7 @@ func convertMessagesToAnyLLM(messages []Message) []anyllm.Message {
 				}
 				m.ToolCalls = append(m.ToolCalls, anyllm.ToolCall{
 					ID:   tc.ID,
+					Extra: toAnyLLMExtra(tc.Extra),
 					Type: "function",
 					Function: anyllm.FunctionCall{
 						Name:      name,
@@ -221,6 +223,7 @@ func convertAnyLLMResult(result *anyllm.ChatCompletion) *LLMResponse {
 		resp.ToolCalls = append(resp.ToolCalls, ToolCall{
 			ID:        tc.ID,
 			Name:      tc.Function.Name,
+			Extra:     fromAnyLLMExtra(tc.Extra),
 			Arguments: args,
 			Function: &FunctionCall{
 				Name:      tc.Function.Name,
@@ -239,4 +242,29 @@ func convertAnyLLMResult(result *anyllm.ChatCompletion) *LLMResponse {
 	}
 
 	return resp
+}
+
+
+// toAnyLLMExtra converts provider metadata into any-llm-go's provider data type.
+func toAnyLLMExtra(extra map[string]map[string]interface{}) map[string]anyllmtypes.ProviderData {
+	if len(extra) == 0 {
+		return nil
+	}
+	result := make(map[string]anyllmtypes.ProviderData, len(extra))
+	for provider, data := range extra {
+		result[provider] = anyllmtypes.ProviderData(data)
+	}
+	return result
+}
+
+// fromAnyLLMExtra preserves provider metadata when returning tool calls to the agent.
+func fromAnyLLMExtra(extra map[string]anyllmtypes.ProviderData) map[string]map[string]interface{} {
+	if len(extra) == 0 {
+		return nil
+	}
+	result := make(map[string]map[string]interface{}, len(extra))
+	for provider, data := range extra {
+		result[provider] = map[string]interface{}(data)
+	}
+	return result
 }
